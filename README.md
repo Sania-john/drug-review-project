@@ -48,4 +48,4 @@ MongoDB must be running on `mongodb://localhost:27017`.
 - MongoDB has deprecated `mapReduce` since 5.0, though it still works in 8.2.
 
 ## Author
-[YOUR NAME, ID]
+SANIA RUBA JOHNPETER 
