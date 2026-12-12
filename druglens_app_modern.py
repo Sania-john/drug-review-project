@@ -18,118 +18,197 @@ st.set_page_config(
 )
 
 # --------------------------- Theme ---------------------------
+# MediCore-style dark healthcare UI: near-black canvas, emerald accent,
+# glass panels, rounded cards, bold white headlines.
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
     :root {
-        --bg: #080d18;
-        --panel: rgba(17, 27, 45, .82);
-        --panel-strong: #111d30;
-        --line: rgba(148, 163, 184, .16);
-        --text: #edf4ff;
-        --muted: #91a4bd;
-        --cyan: #5eead4;
-        --blue: #60a5fa;
-        --violet: #a78bfa;
+        --bg: #04080a;
+        --panel: rgba(13, 22, 24, .85);
+        --panel-2: #0b1416;
+        --line: rgba(148, 190, 180, .14);
+        --line-strong: rgba(16, 217, 122, .35);
+        --text: #f3f8f6;
+        --muted: #8aa39b;
+        --green: #10d97a;
+        --green-soft: rgba(16, 217, 122, .12);
+        --teal: #2dd4bf;
+        --amber: #f59e0b;
+        --red: #f97316;
     }
 
-    html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
+    html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
     .stApp {
         background:
-            radial-gradient(ellipse at 12% 0%, rgba(20, 184, 166, .13), transparent 32%),
-            radial-gradient(ellipse at 88% 8%, rgba(99, 102, 241, .16), transparent 30%),
-            linear-gradient(145deg, #070b14 0%, #0b1423 52%, #0a1020 100%);
+            radial-gradient(ellipse 60% 40% at 15% -5%, rgba(16, 217, 122, .10), transparent 60%),
+            radial-gradient(ellipse 50% 40% at 95% 10%, rgba(45, 212, 191, .07), transparent 60%),
+            #04080a;
         color: var(--text);
     }
-    [data-testid="stHeader"] { background: rgba(7, 11, 20, .72); }
+    .block-container { padding-top: 1.4rem; max-width: 1280px; }
+    [data-testid="stHeader"] { background: transparent; }
+
+    /* ---------- Sidebar (icon-rail feel) ---------- */
     [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0b1423 0%, #0a1020 100%);
+        background: #060c0e;
         border-right: 1px solid var(--line);
     }
-    [data-testid="stSidebar"] > div:first-child { padding-top: 1.3rem; }
-    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-        color: var(--muted);
+    [data-testid="stSidebar"] > div:first-child { padding-top: 1.2rem; }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: var(--muted); }
+    .brand { display:flex; align-items:center; gap:.6rem; margin-bottom:.2rem; }
+    .brand-logo {
+        width: 34px; height: 34px; border-radius: 10px;
+        display:grid; place-items:center; font-size: 1.05rem;
+        background: var(--green-soft); border: 1px solid var(--line-strong);
     }
-    h1, h2, h3 {
-        color: var(--text) !important;
-        font-family: 'Space Grotesk', sans-serif !important;
-        letter-spacing: -.035em;
+    .brand-name { font-weight: 800; font-size: 1.25rem; color: var(--text); letter-spacing: -.02em; }
+    .brand-name span { color: var(--green); }
+    .brand-sub { color: var(--muted); font-size: .68rem; letter-spacing: .16em; font-weight: 600; margin: 0 0 .4rem 2.65rem; }
+
+    [data-testid="stSidebar"] [data-testid="stRadio"] > label {
+        color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .16em;
     }
-    h1 { font-size: clamp(2.3rem, 4vw, 3.5rem) !important; font-weight: 700 !important; }
+    [data-testid="stSidebar"] [role="radiogroup"] { gap: .2rem; }
+    [data-testid="stSidebar"] [role="radiogroup"] label {
+        padding: .55rem .75rem; border-radius: 12px; border: 1px solid transparent;
+        transition: all .18s ease; width: 100%;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label:hover {
+        background: var(--green-soft); border-color: var(--line);
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+        background: var(--green-soft); border-color: var(--line-strong);
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p { color: var(--green) !important; font-weight: 600; }
+    /* hide the radio circle, keep only the label text */
+    [data-testid="stSidebar"] [role="radiogroup"] label > div:not(:has([data-testid="stMarkdownContainer"])),
+    [data-testid="stSidebar"] [role="radiogroup"] label[data-baseweb="radio"] > div:first-child,
+    [data-testid="stSidebar"] [role="radiogroup"] label > span:first-child { display: none !important; }
+    [data-testid="stSidebar"] [role="radiogroup"] label { cursor: pointer; }
+
+    /* ---------- Typography ---------- */
+    h1, h2, h3 { color: var(--text) !important; font-family: 'Inter', sans-serif !important; letter-spacing: -.03em; font-weight: 700 !important; }
     h2 { font-size: 1.7rem !important; }
-    h3 { font-size: 1.2rem !important; }
-    p, label, [data-testid="stCaptionContainer"] { color: #b6c5d8; }
-    .small-note {
-        color: var(--cyan); font-size: .72rem; font-weight: 700;
-        letter-spacing: .19em; text-transform: uppercase;
+    h3 { font-size: 1.15rem !important; }
+    p, label, [data-testid="stCaptionContainer"] { color: #b4c7c0; }
+    .small-note { color: var(--green); font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+
+    /* ---------- Hero ---------- */
+    .hero-wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2rem; align-items: center; margin: .6rem 0 2rem; }
+    @media (max-width: 960px) { .hero-wrap { grid-template-columns: 1fr; } }
+    .hero-pill {
+        display: inline-flex; align-items: center; gap: .5rem;
+        padding: .3rem .8rem; border-radius: 999px;
+        border: 1px solid var(--line-strong); background: var(--green-soft);
+        color: var(--green); font-size: .72rem; font-weight: 700; letter-spacing: .12em;
     }
-    .hero-panel {
-        position: relative; overflow: hidden;
-        padding: 2rem 2.1rem; margin: .5rem 0 1.6rem;
-        border: 1px solid rgba(94, 234, 212, .22);
-        border-radius: 24px;
-        background: linear-gradient(115deg, rgba(18, 43, 57, .96), rgba(20, 27, 52, .92) 58%, rgba(39, 30, 75, .86));
-        box-shadow: 0 18px 55px rgba(0, 0, 0, .22);
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 50% { opacity: .35; } }
+    .hero-title {
+        font: 800 clamp(2.6rem, 5.2vw, 4.3rem)/1.04 'Inter', sans-serif;
+        letter-spacing: -.045em; color: #fff; margin: 1rem 0 1rem;
     }
-    .hero-panel:after {
-        content: ''; position: absolute; width: 260px; height: 260px;
-        right: -75px; top: -130px; border-radius: 50%;
-        background: rgba(94, 234, 212, .13); filter: blur(8px);
+    .hero-title em { font-style: normal; color: var(--green); }
+    .hero-copy { color: #9bb3ab; font-size: 1.05rem; max-width: 520px; margin: 0 0 1.6rem; line-height: 1.6; }
+    .feature-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; max-width: 560px; }
+    .feature { text-align: left; }
+    .feature .ico {
+        width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+        background: var(--green-soft); border: 1px solid var(--line); font-size: 1.15rem; margin-bottom: .5rem;
     }
-    .hero-kicker { color: #8ff5e5; font-size: .72rem; font-weight: 700; letter-spacing: .2em; }
-    .hero-title { color: #f4fbff; font: 700 clamp(2.2rem, 4vw, 3.4rem)/1.05 'Space Grotesk', sans-serif; margin: .55rem 0; }
-    .hero-copy { color: #b9cadd; font-size: 1.02rem; max-width: 680px; margin: 0; }
+    .feature b { display: block; color: var(--text); font-size: .8rem; font-weight: 600; }
+    .feature span { color: var(--muted); font-size: .7rem; }
+
+    /* Preview "dashboard" card in hero */
+    .preview {
+        border: 1px solid var(--line); border-radius: 22px; padding: 1.1rem;
+        background: linear-gradient(160deg, rgba(14, 26, 28, .95), rgba(7, 14, 15, .95));
+        box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(16,217,122,.04), 0 0 60px rgba(16,217,122,.07);
+    }
+    .preview-head { display:flex; justify-content:space-between; align-items:center; margin-bottom: .9rem; }
+    .preview-head b { color: var(--text); font-size: .95rem; }
+    .preview-head small { color: var(--muted); display:block; font-size: .7rem; }
+    .live { color: var(--green); font-size: .65rem; font-weight: 700; background: var(--green-soft); padding: .15rem .5rem; border-radius: 6px; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 14px; padding: .8rem .9rem; background: rgba(255,255,255,.015); }
+    .kpi .lbl { color: var(--muted); font-size: .68rem; font-weight: 600; }
+    .kpi .val { color: #fff; font-size: 1.7rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+    .kpi .val.g { color: var(--green); }
+    .kpi .sub { color: var(--muted); font-size: .66rem; }
+    .dist { margin-top: .7rem; border: 1px solid var(--line); border-radius: 14px; padding: .8rem .9rem; }
+    .dist .lbl { color: var(--muted); font-size: .68rem; font-weight: 600; margin-bottom: .5rem; display:flex; justify-content:space-between; }
+    .bars { display:flex; align-items:flex-end; gap: 6px; height: 64px; }
+    .bars div { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--green), rgba(16,217,122,.25)); min-height: 3px; }
+    .bar-axis { display:flex; gap:6px; margin-top: 4px; }
+    .bar-axis span { flex:1; text-align:center; color: var(--muted); font-size:.6rem; }
+
+    /* Compact page header (non-overview pages) */
+    .page-head { display:flex; align-items:center; gap:.8rem; margin: .2rem 0 1.2rem; }
+    .page-head h1 { margin: 0; font-size: 1.9rem !important; }
+
+    /* ---------- Cards / metrics ---------- */
     [data-testid="stMetric"] {
-        background: linear-gradient(145deg, rgba(20, 35, 56, .95), rgba(14, 25, 42, .95));
-        border: 1px solid var(--line); padding: 18px 20px;
-        border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.12);
-        transition: transform .2s ease, border-color .2s ease;
+        background: var(--panel); border: 1px solid var(--line);
+        padding: 18px 20px; border-radius: 18px;
+        transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
-    [data-testid="stMetric"]:hover { transform: translateY(-3px); border-color: rgba(94,234,212,.42); }
-    [data-testid="stMetricLabel"] { color: #9fb2ca !important; font-weight: 600; }
-    [data-testid="stMetricValue"] { color: var(--cyan) !important; font-family: 'Space Grotesk', sans-serif; }
-    [data-testid="stMetricDelta"] { color: #a7f3d0 !important; }
-    [data-testid="stVerticalBlockBorderWrapper"] > div {
-        border-color: var(--line) !important; border-radius: 18px !important;
-    }
+    [data-testid="stMetric"]:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: 0 10px 40px rgba(16,217,122,.08); }
+    [data-testid="stMetricLabel"] { color: var(--muted) !important; font-weight: 600; }
+    [data-testid="stMetricValue"] { color: #fff !important; font-weight: 700; letter-spacing: -.03em; }
+    [data-testid="stMetricDelta"] { color: var(--green) !important; }
+    [data-testid="stVerticalBlockBorderWrapper"] > div { border-color: var(--line) !important; border-radius: 18px !important; }
     div[data-testid="stPlotlyChart"] {
-        background: rgba(15, 26, 43, .62); border: 1px solid var(--line);
-        border-radius: 18px; padding: .5rem .5rem .1rem;
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 18px; padding: .6rem .6rem .2rem;
     }
-    [data-testid="stDataFrame"] {
-        border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
-    }
+    [data-testid="stDataFrame"] { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+
+    /* ---------- Buttons & inputs ---------- */
     .stButton > button, .stDownloadButton > button {
-        border: 1px solid rgba(94, 234, 212, .35); border-radius: 12px;
-        background: linear-gradient(100deg, #0f766e, #2563eb); color: white;
-        font-weight: 700; transition: all .2s ease;
+        border: 0; border-radius: 12px; background: var(--green); color: #03120a;
+        font-weight: 700; padding: .55rem 1.2rem; transition: all .2s ease;
     }
     .stButton > button:hover, .stDownloadButton > button:hover {
-        border-color: #99f6e4; color: white; transform: translateY(-1px);
-        box-shadow: 0 8px 24px rgba(20, 184, 166, .18);
+        background: #2cf095; color: #03120a; transform: translateY(-1px);
+        box-shadow: 0 8px 28px rgba(16, 217, 122, .3);
     }
+    .stDownloadButton > button:disabled { background: #1a2a28; color: #55706a; }
     [data-testid="stSelectbox"] > div > div,
-    [data-testid="stTextInput"] input,
-    [data-testid="stRadio"] label {
-        background-color: rgba(17, 29, 48, .9); border-radius: 10px;
+    [data-testid="stTextInput"] input {
+        background-color: var(--panel-2) !important; border: 1px solid var(--line) !important; border-radius: 12px !important; color: var(--text) !important;
     }
-    [data-testid="stSidebar"] [data-testid="stRadio"] > label {
-        color: #9fb2ca; font-size: .72rem; font-weight: 700; letter-spacing: .14em;
-    }
-    [data-testid="stSidebar"] [role="radiogroup"] label {
-        padding: .45rem .6rem; border-radius: 10px; transition: background .2s ease;
-    }
-    [data-testid="stSidebar"] [role="radiogroup"] label:hover { background: rgba(94,234,212,.09); }
-    [data-testid="stAlert"] { border-radius: 14px; }
+    [data-testid="stSelectbox"] > div > div:focus-within,
+    [data-testid="stTextInput"] input:focus { border-color: var(--green) !important; box-shadow: 0 0 0 1px var(--green) !important; }
+    [data-testid="stAlert"] { border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
     hr { border-color: var(--line) !important; }
-    a { color: #7dd3fc !important; }
+    a { color: var(--green) !important; }
+    code { color: var(--green) !important; background: var(--green-soft) !important; }
     footer { visibility: hidden; }
     </style>
     """,
     unsafe_allow_html=True,
 )
+
+# Shared Plotly look: transparent canvas, emerald palette.
+import plotly.graph_objects as go
+import plotly.io as pio
+
+pio.templates["druglens"] = go.layout.Template(pio.templates["plotly_dark"])
+pio.templates["druglens"].layout.update(
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(0,0,0,0)",
+    font=dict(family="Inter, sans-serif", color="#b4c7c0"),
+    colorway=["#10d97a", "#f59e0b", "#2dd4bf", "#f97316", "#60a5fa"],
+    xaxis=dict(gridcolor="rgba(148,190,180,.08)", zerolinecolor="rgba(148,190,180,.12)"),
+    yaxis=dict(gridcolor="rgba(148,190,180,.08)", zerolinecolor="rgba(148,190,180,.12)"),
+    title=dict(font=dict(size=15, color="#f3f8f6")),
+)
+GREEN_SCALE = ["#0b4d33", "#10d97a"]
+WARN_SCALE = ["#7c2d12", "#f59e0b"]
+PAIR_COLORS = ["#10d97a", "#f59e0b"]
 
 # ----------------------- File locations ----------------------
 PROJECT_DIR = Path(__file__).resolve().parent
@@ -428,24 +507,26 @@ def normalize_spark_columns():
 normalize_spark_columns()
 
 # ----------------------- Sidebar navigation -------------------
-st.sidebar.markdown("# 🧬 DrugLens AI")
-st.sidebar.caption("BIG DATA INTELLIGENCE PLATFORM")
-st.sidebar.divider()
-
-page = st.sidebar.radio(
-    "NAVIGATION",
-    [
-        "Overview",
-        "Spark Processing",
-        "Drug Explorer",
-        "Side-Effect Intelligence",
-        "Power BI Dashboard",
-        "About Project",
-    ],
+st.sidebar.markdown(
+    '<div class="brand"><div class="brand-logo">🧬</div>'
+    '<div class="brand-name">DrugLens <span>AI</span></div></div>'
+    '<div class="brand-sub">DRUG INTELLIGENCE</div>',
+    unsafe_allow_html=True,
 )
+st.sidebar.divider()
+
+NAV_ITEMS = {
+    "📊  Overview": "Overview",
+    "⚡  Spark Processing": "Spark Processing",
+    "🔎  Drug Explorer": "Drug Explorer",
+    "🧪  Side-Effect Intelligence": "Side-Effect Intelligence",
+    "📈  Power BI Dashboard": "Power BI Dashboard",
+    "🧠  About Project": "About Project",
+}
+page = NAV_ITEMS[st.sidebar.radio("NAVIGATION", list(NAV_ITEMS.keys()))]
 
 st.sidebar.divider()
-st.sidebar.markdown("### SYSTEM STATUS")
+st.sidebar.caption("SYSTEM STATUS")
 if db is not None:
     st.sidebar.success("MongoDB connected")
 else:
@@ -459,20 +540,85 @@ else:
 st.sidebar.caption("Google Colab / Spark • Python • Pandas • MongoDB • Power BI")
 
 # ---------------------------- Header --------------------------
-st.markdown(
-    """
-    <section class="hero-panel">
-      <div class="hero-kicker">PHARMACEUTICAL ANALYTICS · DATA INTELLIGENCE</div>
-      <div class="hero-title">DrugLens <span style="color:#5eead4">AI</span></div>
-      <p class="hero-copy">Explore drug reviews. Discover patterns. Understand patient-reported feedback through big data analytics.</p>
-    </section>
-    """,
-    unsafe_allow_html=True,
-)
+def hero_stats():
+    """Real numbers for the hero preview card, with graceful fallbacks."""
+    stats = {"reviews": "—", "drugs": "—", "conditions": "—", "rating": "—", "dist": []}
+    if not raw_reviews.empty:
+        stats["reviews"] = f"{len(raw_reviews):,}"
+        stats["drugs"] = f"{raw_reviews['drugName'].nunique():,}"
+        stats["conditions"] = f"{raw_reviews['condition'].nunique():,}"
+        stats["rating"] = f"{raw_reviews['rating'].mean():.2f}"
+        counts = raw_reviews["rating"].round().clip(1, 10).value_counts()
+        stats["dist"] = [int(counts.get(i, 0)) for i in range(1, 11)]
+    elif not summary.empty:
+        if "review_count" in summary.columns:
+            stats["reviews"] = f"{int(summary['review_count'].fillna(0).sum()):,}"
+        stats["drugs"] = f"{summary['drug'].nunique():,}"
+        stats["conditions"] = f"{summary['condition'].nunique():,}"
+        stats["rating"] = f"{summary['avg_rating'].mean():.2f}"
+    return stats
+
+
+if page == "Overview":
+    hs_ = hero_stats()
+    peak = max(hs_["dist"]) if hs_["dist"] else 0
+    bars = "".join(
+        f'<div style="height:{max(5, round(100 * v / peak))}%"></div>' for v in hs_["dist"]
+    ) if peak else ""
+    axis = "".join(f"<span>{i}</span>" for i in range(1, 11)) if peak else ""
+    dist_block = (
+        f'<div class="dist"><div class="lbl"><span>Rating distribution</span><span>1 – 10</span></div>'
+        f'<div class="bars">{bars}</div><div class="bar-axis">{axis}</div></div>'
+    ) if peak else ""
+
+    st.markdown(
+        f"""
+        <section class="hero-wrap">
+          <div>
+            <span class="hero-pill"><span class="dot"></span>PHARMACEUTICAL ANALYTICS</span>
+            <div class="hero-title">DrugLens <em>AI</em><br><span style="font-size:.52em;letter-spacing:-.03em;display:inline-block;margin-top:.25em;">Big Data Analytics<br>for Drug Reviews</span></div>
+            <p class="hero-copy">Big-data analytics on patient drug reviews — ratings, conditions and
+            side-effect signals, processed with Spark and MongoDB.</p>
+            <div class="feature-row">
+              <div class="feature"><div class="ico">⭐</div><b>Rating Analytics</b><span>Best drug by condition</span></div>
+              <div class="feature"><div class="ico">🧪</div><b>Side-Effect Mining</b><span>Review text signals</span></div>
+              <div class="feature"><div class="ico">⚡</div><b>Spark Processing</b><span>Scalable pipelines</span></div>
+              <div class="feature"><div class="ico">🗄️</div><b>MongoDB Storage</b><span>Document analytics</span></div>
+            </div>
+          </div>
+          <div class="preview">
+            <div class="preview-head">
+              <div><b>Review Intelligence</b><small>Live from your dataset</small></div>
+              <span class="live">● LIVE</span>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi"><div class="lbl">Total Reviews</div><div class="val">{hs_["reviews"]}</div><div class="sub">patient-reported</div></div>
+              <div class="kpi"><div class="lbl">Mean Rating</div><div class="val g">{hs_["rating"]}</div><div class="sub">out of 10</div></div>
+              <div class="kpi"><div class="lbl">Unique Drugs</div><div class="val">{hs_["drugs"]}</div><div class="sub">tracked</div></div>
+              <div class="kpi"><div class="lbl">Conditions</div><div class="val">{hs_["conditions"]}</div><div class="sub">covered</div></div>
+            </div>
+            {dist_block}
+          </div>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
+else:
+    page_titles = {
+        "Spark Processing": "Spark Processing",
+        "Drug Explorer": "Drug Explorer",
+        "Side-Effect Intelligence": "Side-Effect Intelligence",
+        "Power BI Dashboard": "Power BI Dashboard",
+        "About Project": "About Project",
+    }
+    st.markdown(
+        f'<div class="page-head"><span class="hero-pill"><span class="dot"></span>DRUGLENS AI</span>'
+        f'<h1>{page_titles.get(page, page)}</h1></div>',
+        unsafe_allow_html=True,
+    )
 
 # ---------------------- Spark Processing ----------------------
 if page == "Spark Processing":
-    st.subheader("⚡ Local PySpark Analytics")
     st.markdown(
         "This page displays the CSV outputs generated by `spark_jobs.py`. "
         "Run the Spark job first; the dashboard reads the saved results from `spark_output/`."
@@ -517,9 +663,9 @@ if page == "Spark Processing":
                         hover_data=[c for c in ["condition", "review_count"] if c in top_spark.columns],
                         title="Top 10 Average-Rated Drug Entries",
                         labels={"avg_rating": "Average rating", "drug": "Drug"},
-                        color_continuous_scale=["#7c3aed", "#22d3ee"],
+                        color_continuous_scale=GREEN_SCALE,
                     )
-                    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+                    fig.update_layout(template="druglens", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                     st.plotly_chart(fig, use_container_width=True)
                 st.dataframe(summary_view, use_container_width=True)
             else:
@@ -534,9 +680,9 @@ if page == "Spark Processing":
                     top_effects, x=effect_count_col, y="term", orientation="h",
                     title="Top Side-Effect Keyword Mentions (Spark)",
                     labels={effect_count_col: "Reviews / mentions", "term": "Term"},
-                    color=effect_count_col, color_continuous_scale=["#7c3aed", "#22d3ee"],
+                    color=effect_count_col, color_continuous_scale=GREEN_SCALE,
                 )
-                fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+                fig.update_layout(template="druglens", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                 st.plotly_chart(fig, use_container_width=True)
             st.dataframe(spark_effect_counts, use_container_width=True)
 
@@ -549,9 +695,9 @@ if page == "Spark Processing":
                     low_view, x=low_count_col, y="term", orientation="h",
                     title="Most-mentioned Terms in Low-rated Reviews",
                     labels={low_count_col: "Low-rated reviews / mentions", "term": "Term"},
-                    color=low_count_col, color_continuous_scale=["#be123c", "#f9a8d4"],
+                    color=low_count_col, color_continuous_scale=WARN_SCALE,
                 )
-                fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+                fig.update_layout(template="druglens", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                 st.plotly_chart(fig, use_container_width=True)
             st.dataframe(spark_low_effects, use_container_width=True)
 
@@ -574,9 +720,9 @@ if page == "Spark Processing":
                         plot_view, x=count_col, y="term", orientation="h",
                         title="Side-effect keywords by drug",
                         labels={count_col: "Reviews / mentions", "term": "Term"},
-                        color=count_col, color_continuous_scale=["#2563eb", "#22d3ee"],
+                        color=count_col, color_continuous_scale=GREEN_SCALE,
                     )
-                    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+                    fig.update_layout(template="druglens", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                     st.plotly_chart(fig, use_container_width=True)
                 st.dataframe(drug_effect_view, use_container_width=True)
 
@@ -609,7 +755,7 @@ if page == "Spark Processing":
 
 # -------------------------- Overview --------------------------
 if page == "Overview":
-    st.subheader("📊 Analytics Overview")
+    st.markdown("### Analytics Overview")
 
     if not summary.empty:
         total_pairs = len(summary)
@@ -629,7 +775,7 @@ if page == "Overview":
             f"{avg_rating:.2f} / 10" if pd.notna(avg_rating) else "N/A",
         )
 
-        st.subheader("⚡ Rating Intelligence")
+        st.markdown("### Rating Intelligence")
         condition_options = sorted(
             summary["condition"].replace("", pd.NA).dropna().unique().tolist()
         )
@@ -650,12 +796,12 @@ if page == "Overview":
                 orientation="h",
                 hover_data=["condition", "review_count"]
                 if "review_count" in top.columns else ["condition"],
-                color_continuous_scale=["#2563eb", "#22d3ee"],
+                color_continuous_scale=GREEN_SCALE,
                 title="Top 10 Highest-Rated Drug Entries",
                 labels={"avg_rating": "Average rating", "drug": "Drug"},
             )
             fig.update_layout(
-                template="plotly_dark",
+                template="druglens",
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
             )
@@ -682,7 +828,6 @@ if page == "Overview":
 
 # ------------------------- Drug Explorer ----------------------
 elif page == "Drug Explorer":
-    st.subheader("🔎 Drug Explorer")
 
     if not summary.empty:
         drug_options = sorted(
@@ -711,12 +856,12 @@ elif page == "Drug Explorer":
                 y="condition",
                 color="avg_rating",
                 orientation="h",
-                color_continuous_scale=["#7c3aed", "#22d3ee"],
+                color_continuous_scale=GREEN_SCALE,
                 title="Average Rating by Condition",
                 labels={"avg_rating": "Average rating", "condition": "Condition"},
             )
             fig.update_layout(
-                template="plotly_dark",
+                template="druglens",
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
             )
@@ -742,7 +887,6 @@ elif page == "Drug Explorer":
 
 # ------------------- Side-Effect Intelligence -----------------
 elif page == "Side-Effect Intelligence":
-    st.subheader("⚡ Side-Effect Intelligence")
     st.markdown(
         "Compare how often tracked terms appear in all reviews and in low-rated "
         "reviews (rating ≤ 4). These are text mentions, not verified clinical rates."
@@ -801,7 +945,7 @@ elif page == "Side-Effect Intelligence":
                 title="Side-Effect Term Prevalence: All vs Low-Rated Reviews",
                 labels={"term": "Tracked term", "percentage": "Reviews mentioning term (%)",
                         "review_group": "Review group"},
-                color_discrete_sequence=["#22d3ee", "#a78bfa"],
+                color_discrete_sequence=PAIR_COLORS,
             )
         else:
             if {"all_reviews_mentions", "low_rated_mentions"}.issubset(view.columns):
@@ -831,7 +975,7 @@ elif page == "Side-Effect Intelligence":
                     title="Side-Effect Keyword Mentions: All vs Low-Rated Reviews",
                     labels={"term": "Tracked term", "mentions": "Reviews mentioning term",
                             "review_group": "Review group"},
-                    color_discrete_sequence=["#22d3ee", "#a78bfa"],
+                    color_discrete_sequence=PAIR_COLORS,
                 )
             else:
                 st.info(
@@ -841,7 +985,7 @@ elif page == "Side-Effect Intelligence":
                 st.stop()
 
         fig.update_layout(
-            template="plotly_dark",
+            template="druglens",
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
             xaxis_tickangle=-35,
@@ -874,12 +1018,12 @@ elif page == "Side-Effect Intelligence":
             y="term",
             orientation="h",
             color="mentions",
-            color_continuous_scale=["#7c3aed", "#22d3ee"],
+            color_continuous_scale=GREEN_SCALE,
             title="Most Mentioned Side-Effect Terms",
             labels={"mentions": "Keyword mentions", "term": "Term"},
         )
         fig.update_layout(
-            template="plotly_dark",
+            template="druglens",
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
         )
@@ -895,7 +1039,6 @@ elif page == "Side-Effect Intelligence":
 
 # ---------------------- Power BI Dashboard --------------------
 elif page == "Power BI Dashboard":
-    st.subheader("📈 Power BI Dashboard")
     st.markdown(
         "Your Power BI report is `bgdata.pbix`. A local `.pbix` file cannot be "
         "rendered directly inside Streamlit; open it in Power BI Desktop, or use "
@@ -994,7 +1137,6 @@ elif page == "Power BI Dashboard":
 
 # --------------------------- About ----------------------------
 elif page == "About Project":
-    st.subheader("🧠 About DrugLens AI")
     st.markdown("""
     **Project title:** DrugLens AI — Big Data Analytics of Drug Reviews
 
